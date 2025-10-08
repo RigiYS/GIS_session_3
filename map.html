@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Map Comparison</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body style="display: flex; gap: 10px;">
+  <div id="map1" style="height: 400px; width: 50%;"></div>
+  <div id="map2" style="height: 400px; width: 50%;"></div>
+
+  <script>
+    // GeoJSON point (Taman Safari Bogor)
+    const geojsonFeature = {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.9518, -6.7186] // [longitude, latitude]
+      },
+      "properties": {
+        "name": "Taman Safari Bogor"
+      }
+    };
+
+    // Default Web Mercator map (EPSG:3857)
+    const map1 = L.map('map1').setView([-6.7186, 106.9518], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map1);
+    L.geoJSON(geojsonFeature).addTo(map1).bindPopup("Taman Safari Bogor");
+
+    // EPSG:4326 map
+    const map2 = L.map('map2', {
+      crs: L.CRS.EPSG4326,
+      center: [-6.7186, 106.9518],
+      zoom: 13
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map2);
+    L.geoJSON(geojsonFeature).addTo(map2).bindPopup("Taman Safari Bogor");
+  </script>
+</body>
+</html>
